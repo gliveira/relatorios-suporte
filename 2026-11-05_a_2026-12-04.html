@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suporte Eduq — 05/11 a 04/12/2026 vs. mês anterior</title>
+<style>
+  :root{--fg:#1b2a3a;--muted:#5b6b7c;--bg:#f4f6f9;--panel:#fff;--line:#e2e7ee;--brand:#173f6b;--ok:#1f8a4c;--bad:#c0392b;--bar-ant:#b9c3cf;--bar-atual:#2f6fb3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 48px;display:flex;flex-direction:column;gap:32px}
+  h1{margin:0;color:var(--brand);font-size:28px;letter-spacing:.01em}
+  .sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .lead{margin:16px 0 0;max-width:80ch}
+  h2{margin:0 0 4px;font-size:19px;color:var(--brand)}
+  .note{margin:0 0 14px;color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 3px rgba(23,63,107,.06)}
+  .label{font-size:13px;color:var(--muted)}
+  .val{font-size:26px;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.25}
+  .prev{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .var{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .neu{color:var(--muted)}
+  .tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+  th,td{padding:10px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;background:#f9fbfd}
+  th:first-child,td:first-child{text-align:left}
+  tbody tr:last-child td{border-bottom:0}
+  .chart{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-bottom:10px}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .bars{display:grid;grid-template-columns:60px 1fr;row-gap:12px;column-gap:10px;align-items:center;font-size:13px}
+  .bars .n{color:var(--muted)}
+  .bar{height:12px;border-radius:2px;display:inline-block;vertical-align:middle}
+  .bar-row{display:flex;align-items:center;gap:6px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .acoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .acao h3{margin:0;font-size:16px}
+  .acao p,.acao ul{margin:0;font-size:14px}
+  .acao ul{padding-left:1.2em}
+  .tag{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .meta{border-left:3px solid var(--ok);padding-left:10px}
+  details{font-size:13px;color:var(--muted)}
+  details summary{cursor:pointer;color:var(--fg)}
+  details ul{padding-left:1.2em}
+  footer{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Suporte Eduq — últimos 30 dias vs. mês anterior</h1>
+    <p class="sub">Canal Suporte do Eduq Conversas · 05/11 a 04/12/2026 comparado a 06/10 a 04/11/2026 · sem Gabriel e Yuri · tempos só em horário comercial</p>
+    <p class="lead">No período, o canal teve <b>800</b> atendimentos (▲ 21,0%), 1ª resposta média de <b>9 min 25 s</b> (▼ 28,2%) e espera do cliente de <b>11 min 22 s</b> (▲ 51,6%). O CSAT ficou em <b>92,9%</b> (▼ 2,5 p.p.).</p>
+  </header>
+
+  <section>
+    <h2>Indicadores</h2>
+    <p class="note">Valor do período, valor do mês anterior e variação. Verde é melhora, vermelho é piora.</p>
+    <div class="grid">
+      <div class="card"><div class="label">Total de atendimentos</div><div class="val">800</div><div class="prev">Anterior: 661</div><div class="var neu">▲ 21,0%</div></div>
+      <div class="card"><div class="label">TMA (1ª resposta)</div><div class="val">9 min 25 s</div><div class="prev">Anterior: 13 min 7 s</div><div class="var ok">▼ 28,2%</div></div>
+      <div class="card"><div class="label">Tempo médio de resolução</div><div class="val">3 h 1 min 10 s</div><div class="prev">Anterior: 2 h 45 min 50 s</div><div class="var bad">▲ 9,2%</div></div>
+      <div class="card"><div class="label">Tempo médio de espera do cliente</div><div class="val">11 min 22 s</div><div class="prev">Anterior: 7 min 30 s</div><div class="var bad">▲ 51,6%</div></div>
+      <div class="card"><div class="label">Total de consultores</div><div class="val">5</div><div class="prev">Anterior: 4</div><div class="var neu">+1 consultor</div></div>
+      <div class="card"><div class="label">Atendimentos por consultor/dia útil</div><div class="val">7,6</div><div class="prev">Anterior: 8,3</div><div class="var neu">▼ 8,4%</div></div>
+      <div class="card"><div class="label">Total de avaliações</div><div class="val">254</div><div class="prev">Anterior: 241</div><div class="var ok">▲ 5,4%</div></div>
+      <div class="card"><div class="label">Média nota de satisfação</div><div class="val">4,67</div><div class="prev">Anterior: 4,75</div><div class="var bad">▼ 0,08</div></div>
+      <div class="card"><div class="label">CSAT (notas 4 e 5)</div><div class="val">92,9%</div><div class="prev">Anterior: 95,4%</div><div class="var bad">▼ 2,5 p.p.</div></div>
+      <div class="card"><div class="label">Backlog atual</div><div class="val">8</div><div class="prev">Abertas, pendentes e adiadas em 04/12/2026</div><div class="var neu">Sem histórico para comparar</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Por consultor</h2>
+    <p class="note">Atendimentos e tempos em horário comercial. "Anterior" é o mês anterior.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Consultor</th><th>Atendimentos</th><th>Anterior</th><th>% do volume</th><th>1ª resposta</th><th>Anterior</th><th>Espera do cliente</th><th>Anterior</th><th>Resolução</th><th>Anterior</th><th>Nota média</th><th>Avaliações</th></tr></thead>
+        <tbody>
+          <tr><td>Vanderlino</td><td>238</td><td>202</td><td>29,8%</td><td>7 min 48 s</td><td>10 min 54 s</td><td>17 min 12 s</td><td>7 min 21 s</td><td>3 h 47 min</td><td>3 h 14 min</td><td>4,64</td><td>66</td></tr>
+          <tr><td>Randerson Fonceca</td><td>236</td><td>198</td><td>29,5%</td><td>18 min 55 s</td><td>17 min 46 s</td><td>12 min 5 s</td><td>10 min 10 s</td><td>2 h 52 min</td><td>2 h 33 min</td><td>4,77</td><td>73</td></tr>
+          <tr><td>Sophia Ellen</td><td>126</td><td>53</td><td>15,8%</td><td>2 min 34 s</td><td>2 min 41 s</td><td>4 min 23 s</td><td>2 min 30 s</td><td>1 h 36 min</td><td>59 min 34 s</td><td>4,62</td><td>52</td></tr>
+          <tr><td>Kaiky Lobo</td><td>94</td><td>38</td><td>11,8%</td><td>1 min 8 s</td><td>11 min 0 s</td><td>7 min 57 s</td><td>3 min 8 s</td><td>2 h 13 min</td><td>2 h 12 min</td><td>4,83</td><td>36</td></tr>
+          <tr><td>Natália Melo</td><td>44</td><td>0</td><td>5,5%</td><td>2 min 42 s</td><td>—</td><td>3 min 49 s</td><td>—</td><td>1 h 6 min</td><td>—</td><td>4,40</td><td>15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Avaliações por nota</h2>
+    <p class="note">Quantidade de respostas da pesquisa em cada nota, sem Gabriel e Yuri.</p>
+    <div class="chart">
+      <div class="legend"><span><i class="sw" style="background:var(--bar-ant)"></i>Mês anterior</span><span><i class="sw" style="background:var(--bar-atual)"></i>Últimos 30 dias</span></div>
+      <div class="bars" role="img" aria-label="Avaliações por nota: nota 5, 194 antes e 198 agora; nota 4, 36 e 38; nota 3, 10 e 12; nota 2, 0 e 3; nota 1, 1 e 3">
+        <div class="n">Nota 5</div><div><div class="bar-row"><span class="bar" style="width:calc(98% * 194 / 198);background:var(--bar-ant)"></span>194</div><div class="bar-row"><span class="bar" style="width:98%;background:var(--bar-atual)"></span>198</div></div>
+        <div class="n">Nota 4</div><div><div class="bar-row"><span class="bar" style="width:calc(98% * 36 / 198);background:var(--bar-ant)"></span>36</div><div class="bar-row"><span class="bar" style="width:calc(98% * 38 / 198);background:var(--bar-atual)"></span>38</div></div>
+        <div class="n">Nota 3</div><div><div class="bar-row"><span class="bar" style="width:calc(98% * 10 / 198);background:var(--bar-ant)"></span>10</div><div class="bar-row"><span class="bar" style="width:calc(98% * 12 / 198);background:var(--bar-atual)"></span>12</div></div>
+        <div class="n">Nota 2</div><div><div class="bar-row"><span class="bar" style="width:1px;background:var(--bar-ant)"></span>0</div><div class="bar-row"><span class="bar" style="width:calc(98% * 3 / 198);background:var(--bar-atual)"></span>3</div></div>
+        <div class="n">Nota 1</div><div><div class="bar-row"><span class="bar" style="width:calc(98% * 1 / 198);background:var(--bar-ant)"></span>1</div><div class="bar-row"><span class="bar" style="width:calc(98% * 3 / 198);background:var(--bar-atual)"></span>3</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ações necessárias</h2>
+    <p class="note">Três frentes que os números deste relatório pedem para o próximo mês.</p>
+    <div class="acoes">
+      <div class="card acao">
+        <span class="tag">Ação 1</span>
+        <h3>Reduzir a espera do cliente durante a conversa</h3>
+        <p><b>O que os dados mostram:</b> a 1ª resposta melhorou 28,2%, mas a espera entre mensagens foi de 7 min 30 s para 11 min 22 s (▲ 51,6%). O cliente é atendido rápido no início e depois espera. A espera do Vanderlino está em 17 min 12 s, contra 7 min 21 s no mês anterior.</p>
+        <p><b>O que fazer:</b></p>
+        <ul>
+          <li>Ativar alerta para conversa aberta sem resposta do consultor há mais de 10 minutos.</li>
+          <li>Definir um limite de conversas simultâneas por consultor.</li>
+          <li>Conversa individual com o Vanderlino para entender o que trava: casos complexos, excesso de conversas abertas ou dependência de outra área.</li>
+        </ul>
+        <p class="meta"><b>Meta:</b> espera do cliente de no máximo 8 min em horário comercial no próximo mês.</p>
+      </div>
+      <div class="card acao">
+        <span class="tag">Ação 2</span>
+        <h3>Tratar as avaliações ruins e recuperar o CSAT</h3>
+        <p><b>O que os dados mostram:</b> o CSAT foi de 95,4% para 92,9% e a nota média de 4,75 para 4,67. As notas de 1 a 3 foram de 11 para 18.</p>
+        <p><b>O que fazer:</b></p>
+        <ul>
+          <li>Revisar uma a uma as conversas com nota de 1 a 3 e classificar a causa: demora, solução incompleta, problema do sistema ou postura.</li>
+          <li>Ligar para os clientes que deram nota 1 ou 2.</li>
+          <li>Levar as causas repetidas para a reunião do time e abrir tickets no DevTracker quando forem falhas do sistema.</li>
+        </ul>
+        <p class="meta"><b>Meta:</b> CSAT de pelo menos 95% e nenhuma nota de 1 a 3 sem tratamento.</p>
+      </div>
+      <div class="card acao">
+        <span class="tag">Ação 3</span>
+        <h3>Rebalancear a carga e acelerar a rampa da Natália</h3>
+        <p><b>O que os dados mostram:</b> os atendimentos cresceram 21,0%, e Vanderlino e Randerson juntos fizeram 59,3% do volume. A Natália, que entrou neste mês, fez 44 atendimentos, com nota média 4,40. A Sophia tem 1ª resposta de 2 min 34 s e 15,8% do volume.</p>
+        <p><b>O que fazer:</b></p>
+        <ul>
+          <li>Ajustar a distribuição automática do canal Suporte para dividir melhor as conversas entre os 5 consultores.</li>
+          <li>Plano de 30 dias para a Natália: revisão semanal de conversas, Sophia como referência e meta de volume crescente.</li>
+        </ul>
+        <p class="meta"><b>Meta:</b> nenhum consultor acima de 25% do volume e a Natália com nota média de pelo menos 4,6.</p>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Como os números são calculados</summary>
+    <ul>
+      <li><b>Atendimentos:</b> conversas criadas no canal Suporte no período, sem grupos do WhatsApp e sem as de Gabriel e Yuri. Inclui as conversas sem consultor humano.</li>
+      <li><b>TMA (1ª resposta):</b> média do tempo até a primeira resposta de um consultor, contando só o horário comercial configurado no canal.</li>
+      <li><b>Resolução:</b> tempo médio até a conversa ser resolvida, em horário comercial.</li>
+      <li><b>Espera do cliente:</b> tempo médio que o consultor leva para responder cada mensagem do cliente, em horário comercial.</li>
+      <li><b>Consultores:</b> Vanderlino, Randerson, Sophia, Kaiky e Natália, contados quando tiveram atendimentos no período.</li>
+      <li><b>Dias úteis:</b> 21 no período atual e 20 no anterior, já sem os feriados de 12/10, 02/11 e 20/11.</li>
+      <li><b>CSAT:</b> percentual de avaliações com nota 4 ou 5.</li>
+      <li><b>SLA:</b> o canal não tem política de SLA aplicada, por isso o relatório usa o tempo médio de resolução.</li>
+    </ul>
+  </details>
+
+  <footer>Foto dos números do Eduq Conversas em 04/12/2026. Painel ao vivo: https://claude.ai/artifact/GHqfaEi7upNNDa8ZWnUx3m</footer>
+</div>
+</body>
+</html>
