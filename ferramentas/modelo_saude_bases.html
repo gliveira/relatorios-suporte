@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saúde das bases Eduq</title>
+<style>
+  :root{--fg:#1b2a3a;--muted:#5b6b7c;--bg:#f4f6f9;--panel:#fff;--line:#e2e7ee;--brand:#173f6b;--bad:#b42318;--bad-bg:#fdecea;--bar:#3b6ea5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:40px 20px}
+  a{color:var(--brand)}
+  h1{margin:0;color:var(--brand);font-size:28px}
+  h2{color:var(--brand);font-size:19px;margin:0 0 4px}
+  .lede{font-size:17px;margin:10px 0 4px;max-width:70ch}
+  .muted{color:var(--muted);font-size:13px;margin:0}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:28px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 3px rgba(23,63,107,.06)}
+  .card small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+  .card b{display:block;font-size:30px;line-height:1.2;margin-top:6px;font-variant-numeric:tabular-nums}
+  .card.alerta b{color:var(--bad)}
+  .card span{color:var(--muted);font-size:12px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:24px;box-shadow:0 1px 3px rgba(23,63,107,.06)}
+  .grafico{position:relative;margin-top:14px}
+  .grafico svg{display:block;width:100%}
+  .grafico text{font-size:12px;fill:var(--muted)}
+  .grafico .rot{fill:var(--fg)}
+  .dica{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;opacity:0}
+  .barra:hover{opacity:.8}
+  .ferramentas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+  select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+  .rolagem{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);background:#f9fbfd;white-space:nowrap;position:sticky;top:0}
+  td.n,th.n{text-align:right}
+  td.dom{font-weight:600;white-space:nowrap}
+  .sel{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px}
+  .sel.sim{color:var(--bad);background:var(--bad-bg);font-weight:600}
+  .sel.nao{color:var(--muted)}
+  details{font-size:13px;color:var(--muted)}
+  summary{cursor:pointer;color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="index.html">← Relatórios do Suporte Eduq</a></p>
+  <h1>Saúde das bases Eduq</h1>
+  <p class="lede" id="resumo"></p>
+  <p class="muted">Período analisado: __PERIODO__ · dados extraídos do Eduq Flow em <span id="data-ref"></span></p>
+
+  <div class="kpis">
+    <div class="card"><small>Bases consultadas</small><b id="k-consultadas">—</b><span id="k-lista"></span></div>
+    <div class="card alerta"><small>Sem boleto gerado</small><b id="k-boleto">—</b><span>últimos 30 dias</span></div>
+    <div class="card alerta"><small>Sem matrícula (23 e 156)</small><b id="k-matricula">—</b><span>últimos 30 dias</span></div>
+    <div class="card alerta"><small>Sem operador com atividade</small><b id="k-operador">—</b><span>sem contar o Administrador</span></div>
+    <div class="card alerta"><small>Com os três alertas</small><b id="k-tres">—</b><span>sem boleto, matrícula e operador</span></div>
+  </div>
+
+  <section>
+    <h2>Há quanto tempo cada base não gera boleto</h2>
+    <p class="muted">Bases sem boleto nos últimos 30 dias que já geraram boleto alguma vez. Em vermelho, mais de 180 dias.</p>
+    <div class="grafico" id="grafico"><div class="dica" id="dica"></div></div>
+    <p class="muted" style="margin-top:12px">Nunca geraram boleto: <span id="nunca">—</span></p>
+  </section>
+
+  <section>
+    <h2>Todas as bases</h2>
+    <div class="ferramentas">
+      <select id="filtro" aria-label="Filtrar bases por alerta">
+        <option value="todas">Todas as bases</option>
+        <option value="algum">Com algum alerta</option>
+        <option value="sb">Sem boleto</option>
+        <option value="sm">Sem matrícula</option>
+        <option value="so">Sem operador com atividade</option>
+        <option value="tres">Com os três alertas</option>
+      </select>
+      <span class="muted">Mostrando <b id="contagem">—</b> bases</span>
+    </div>
+    <div class="rolagem">
+      <table>
+        <thead><tr>
+          <th>Domínio</th><th>Sem boleto</th><th>Sem matrícula</th><th>Sem operador</th>
+          <th class="n">Boletos 30d</th><th>Último boleto</th><th class="n">Matr. 23 30d</th><th class="n">Matr. 156 30d</th>
+          <th class="n">Operadores c/ atividade</th><th>Observação</th>
+        </tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>Como cada indicador foi calculado</summary>
+    <ul>
+      <li>Boleto: fatura gerada com linha digitável ou link de boleto, pela data de geração.</li>
+      <li>Matrícula 23: cadastro de matrícula regular no período. Matrícula 156: matrícula EAD iniciada no período, sem contar as temporárias.</li>
+      <li>Operador com atividade: gerou fatura, cadastrou matrícula, alterou título ou registrou atendimento no período. O usuário Administrador não entra na contagem. O sistema não guarda log de login, então quem só consultou não aparece.</li>
+      <li id="nao-consultadas"></li>
+    </ul>
+  </details>
+</div>
+
+<script>
+const DADOS = __DADOS__;
+const DATA_REF = "__DATA_REF__";
+
+const fmtData = (s) => { if (!s) return "—"; const [y, m, d] = s.slice(0, 10).split("-"); return `${d}/${m}/${y}`; };
+const fmtNum = (n) => Number(n).toLocaleString("pt-BR");
+const $ = (id) => document.getElementById(id);
+
+const consultadas = DADOS.filter((r) => r.consultada === "sim");
+const naoConsultadas = DADOS.filter((r) => r.consultada !== "sim");
+const bases = consultadas.map((r) => {
+  const b = +r.boletos_30d, m23 = +r.matriculas_23_30d, m156 = +r.matriculas_156_30d, op = +r.operadores_com_atividade_30d;
+  const sb = b === 0, sm = m23 + m156 === 0, so = op === 0;
+  return { ...r, b, m23, m156, op, sb, sm, so, alertas: sb + sm + so };
+}).sort((a, b) => b.alertas - a.alertas || a.dominio.localeCompare(b.dominio));
+
+const n = { total: bases.length, sb: bases.filter((r) => r.sb).length, sm: bases.filter((r) => r.sm).length,
+  so: bases.filter((r) => r.so).length, tres: bases.filter((r) => r.alertas === 3).length };
+
+$("data-ref").textContent = fmtData(DATA_REF);
+$("k-consultadas").textContent = fmtNum(n.total);
+$("k-lista").textContent = `de ${DADOS.length} domínios da lista`;
+$("k-boleto").textContent = fmtNum(n.sb);
+$("k-matricula").textContent = fmtNum(n.sm);
+$("k-operador").textContent = fmtNum(n.so);
+$("k-tres").textContent = fmtNum(n.tres);
+$("resumo").textContent = `${n.sb} de ${n.total} bases não geraram boleto nos últimos 30 dias, e ${n.tres} estão sem boleto, sem matrícula e sem operador com atividade no período.`;
+$("nao-consultadas").textContent = naoConsultadas.length
+  ? "Não puderam ser consultados: " + naoConsultadas.map((r) => `${r.dominio} (${r.observacao || "sem acesso"})`).join(", ") + "."
+  : "Todos os domínios da lista foram consultados.";
+
+const nunca = bases.filter((r) => r.sb && !r.ultimo_boleto).map((r) => r.dominio);
+$("nunca").textContent = nunca.length ? nunca.join(", ") : "nenhuma";
+
+// Gráfico de dias sem boleto
+const ref = Date.parse(DATA_REF + "T00:00:00Z");
+const dias = bases.filter((r) => r.sb && r.ultimo_boleto)
+  .map((r) => ({ dominio: r.dominio, ultimo: r.ultimo_boleto, dias: Math.round((ref - Date.parse(r.ultimo_boleto + "T00:00:00Z")) / 864e5) }))
+  .sort((a, b) => b.dias - a.dias);
+
+function desenharGrafico() {
+  const box = $("grafico"), dica = $("dica");
+  box.querySelectorAll("svg").forEach((s) => s.remove());
+  if (!dias.length) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const W = Math.max(300, box.clientWidth), barH = 22, gap = 6;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "Dias desde o último boleto por base");
+  box.insertBefore(svg, dica);
+  let esq = 0;
+  dias.forEach((d) => { const t = document.createElementNS(NS, "text"); t.textContent = d.dominio; svg.appendChild(t); esq = Math.max(esq, t.getComputedTextLength()); t.remove(); });
+  esq = Math.ceil(esq) + 12;
+  const dir = 60, H = dias.length * (barH + gap) + 4;
+  const max = Math.max(...dias.map((d) => d.dias)) || 1;
+  const x = (v) => esq + (v / max) * (W - esq - dir);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("height", H);
+  dias.forEach((d, i) => {
+    const y = 2 + i * (barH + gap);
+    const rot = document.createElementNS(NS, "text");
+    rot.setAttribute("x", esq - 8); rot.setAttribute("y", y + barH / 2); rot.setAttribute("dy", "0.35em");
+    rot.setAttribute("text-anchor", "end"); rot.setAttribute("class", "rot"); rot.textContent = d.dominio;
+    const r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", esq); r.setAttribute("y", y); r.setAttribute("height", barH); r.setAttribute("rx", 3);
+    r.setAttribute("width", Math.max(1, x(d.dias) - esq)); r.setAttribute("class", "barra");
+    r.setAttribute("fill", d.dias > 180 ? "var(--bad)" : "var(--bar)");
+    const v = document.createElementNS(NS, "text");
+    v.setAttribute("x", x(d.dias) + 6); v.setAttribute("y", y + barH / 2); v.setAttribute("dy", "0.35em");
+    v.textContent = fmtNum(d.dias) + " d";
+    r.addEventListener("pointermove", (ev) => {
+      const b = box.getBoundingClientRect();
+      dica.textContent = `${d.dominio}: último boleto em ${fmtData(d.ultimo)} (${fmtNum(d.dias)} dias)`;
+      dica.style.opacity = 1;
+      dica.style.left = Math.min(ev.clientX - b.left + 12, b.width - dica.offsetWidth - 4) + "px";
+      dica.style.top = (ev.clientY - b.top - 34) + "px";
+    });
+    r.addEventListener("pointerleave", () => { dica.style.opacity = 0; });
+    svg.append(rot, r, v);
+  });
+}
+desenharGrafico();
+let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(desenharGrafico, 150); });
+
+// Tabela
+const filtros = { todas: () => true, algum: (r) => r.alertas > 0, sb: (r) => r.sb, sm: (r) => r.sm, so: (r) => r.so, tres: (r) => r.alertas === 3 };
+function desenharTabela() {
+  const f = filtros[$("filtro").value] || filtros.todas;
+  const tbody = $("linhas");
+  tbody.replaceChildren();
+  const vis = bases.filter(f);
+  $("contagem").textContent = vis.length;
+  const td = (tr, txt, cls) => { const c = document.createElement("td"); if (cls) c.className = cls; c.textContent = txt; tr.appendChild(c); return c; };
+  const selo = (tr, v) => { const c = document.createElement("td"); const s = document.createElement("span"); s.className = "sel " + (v ? "sim" : "nao"); s.textContent = v ? "Sim" : "Não"; c.appendChild(s); tr.appendChild(c); };
+  vis.forEach((r) => {
+    const tr = document.createElement("tr");
+    td(tr, r.dominio, "dom"); selo(tr, r.sb); selo(tr, r.sm); selo(tr, r.so);
+    td(tr, fmtNum(r.b), "n"); td(tr, fmtData(r.ultimo_boleto)); td(tr, fmtNum(r.m23), "n"); td(tr, fmtNum(r.m156), "n");
+    td(tr, fmtNum(r.op), "n"); td(tr, r.observacao || "");
+    tbody.appendChild(tr);
+  });
+}
+$("filtro").addEventListener("change", desenharTabela);
+desenharTabela();
+</script>
+</body>
+</html>
